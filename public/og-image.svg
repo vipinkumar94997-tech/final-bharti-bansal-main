@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title description">
+  <title id="title">Dr. Bharti Bansal — Neurologist in Agra</title>
+  <desc id="description">Expert care for brain, spine and nerve disorders.</desc>
+  <defs>
+    <linearGradient id="background" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#007f8b"/>
+      <stop offset="0.58" stop-color="#00a6b5"/>
+      <stop offset="1" stop-color="#e8fbfc"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#background)"/>
+  <circle cx="1070" cy="105" r="170" fill="#ffffff" opacity="0.12"/>
+  <circle cx="110" cy="565" r="230" fill="#ffffff" opacity="0.08"/>
+  <text x="100" y="185" fill="#ffffff" font-family="Arial, Helvetica, sans-serif" font-size="31" font-weight="700" letter-spacing="4">NEUROLOGY — AGRA</text>
+  <text x="100" y="310" fill="#ffffff" font-family="Arial, Helvetica, sans-serif" font-size="76" font-weight="800">Dr. Bharti Bansal</text>
+  <text x="100" y="390" fill="#ffffff" font-family="Arial, Helvetica, sans-serif" font-size="38">Expert care for brain, spine</text>
+  <text x="100" y="444" fill="#ffffff" font-family="Arial, Helvetica, sans-serif" font-size="38">and nerve disorders</text>
+  <rect x="100" y="495" width="310" height="5" rx="2.5" fill="#f4c95d"/>
+</svg>

@@ -1,0 +1,246 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  admin
+  user
+}
+
+model User {
+  id           String     @id @default(uuid()) @db.Uuid
+  email        String     @unique
+  passwordHash String     @map("password_hash")
+  role         Role       @default(user)
+  createdAt    DateTime   @default(now()) @map("created_at")
+  auditLogs    AuditLog[] @relation("Actor")
+
+  @@map("users")
+}
+
+model Appointment {
+  id            String   @id @default(uuid()) @db.Uuid
+  name          String
+  whatsappNo    String   @map("whatsapp_no")
+  preferredDate DateTime @map("preferred_date") @db.Date
+  message       String?
+  status        String   @default("pending")
+  createdAt     DateTime @default(now()) @map("created_at")
+
+  @@map("appointments")
+}
+
+model ContactLead {
+  id        String   @id @default(uuid()) @db.Uuid
+  name      String
+  phone     String
+  email     String?
+  message   String?
+  status    String   @default("new")
+  createdAt DateTime @default(now()) @map("created_at")
+
+  @@map("contact_leads")
+}
+
+model AuditLog {
+  id         String   @id @default(uuid()) @db.Uuid
+  action     String
+  entityType String   @map("entity_type")
+  entityId   String?  @map("entity_id")
+  actorId    String?  @map("actor_id") @db.Uuid
+  actorEmail String?  @map("actor_email")
+  details    Json?
+  createdAt  DateTime @default(now()) @map("created_at")
+  actor      User?    @relation("Actor", fields: [actorId], references: [id], onDelete: SetNull)
+
+  @@map("audit_logs")
+}
+
+model BeforeAfter {
+  id             String   @id @default(uuid()) @db.Uuid
+  beforeImageUrl String   @map("before_image_url")
+  afterImageUrl  String   @map("after_image_url")
+  caption        String?
+  displayOrder   Int      @default(0) @map("display_order")
+  isActive       Boolean  @default(true) @map("is_active")
+  createdAt      DateTime @default(now()) @map("created_at")
+
+  @@map("before_after")
+}
+
+model BeforeAfterVideo {
+  id            String   @id @default(uuid()) @db.Uuid
+  videoUrl      String   @map("video_url")
+  videoType     String   @default("youtube") @map("video_type")
+  kind          String   @default("video")
+  label         String?
+  mediaHasLabel Boolean  @default(false) @map("media_has_label")
+  displayOrder  Int      @default(0) @map("display_order")
+  isActive      Boolean  @default(true) @map("is_active")
+  createdAt     DateTime @default(now()) @map("created_at")
+
+  @@map("before_after_videos")
+}
+
+model Blog {
+  id          String    @id @default(uuid()) @db.Uuid
+  slug        String    @unique
+  title       String
+  content     String    @default("")
+  excerpt     String?
+  imageUrl    String?   @map("image_url")
+  isPublished Boolean   @default(false) @map("is_published")
+  publishedAt DateTime? @map("published_at")
+  createdAt   DateTime  @default(now()) @map("created_at")
+  updatedAt   DateTime  @updatedAt @map("updated_at")
+
+  @@map("blogs")
+}
+
+model Faq {
+  id           String   @id @default(uuid()) @db.Uuid
+  question     String
+  answer       String
+  keywords     String[] @default([])
+  displayOrder Int      @default(0) @map("display_order")
+  isActive     Boolean  @default(true) @map("is_active")
+  createdAt    DateTime @default(now()) @map("created_at")
+
+  @@map("faqs")
+}
+
+model GalleryItem {
+  id           String   @id @default(uuid()) @db.Uuid
+  imageUrl     String   @map("image_url")
+  caption      String?
+  displayOrder Int      @default(0) @map("display_order")
+  isActive     Boolean  @default(true) @map("is_active")
+  createdAt    DateTime @default(now()) @map("created_at")
+
+  @@map("gallery")
+}
+
+model MediaAsset {
+  id           String   @id @default(uuid()) @db.Uuid
+  originalPath String   @unique @map("original_path")
+  webpUrl      String?  @map("webp_url")
+  fileName     String?  @map("file_name")
+  category     String?
+  sourceType   String   @default("local") @map("source_type")
+  altText      String?  @map("alt_text")
+  fileSizeKb   Int?     @map("file_size_kb")
+  isConverted  Boolean  @default(false) @map("is_converted")
+  createdAt    DateTime @default(now()) @map("created_at")
+  updatedAt    DateTime @updatedAt @map("updated_at")
+
+  @@map("media_assets")
+}
+
+model SeoCity {
+  id              String        @id @default(uuid()) @db.Uuid
+  name            String
+  slug            String        @unique
+  hindi           String?
+  state           String?
+  heroIntro       String?       @map("hero_intro")
+  metaTitle       String?       @map("meta_title")
+  metaDescription String?       @map("meta_description")
+  displayOrder    Int           @default(0) @map("display_order")
+  isActive        Boolean       @default(true) @map("is_active")
+  createdAt       DateTime      @default(now()) @map("created_at")
+  updatedAt       DateTime      @updatedAt @map("updated_at")
+  areas           SeoAreaPage[]
+
+  @@map("seo_cities")
+}
+
+model SeoAreaPage {
+  id                 String   @id @default(uuid()) @db.Uuid
+  cityId             String   @map("city_id") @db.Uuid
+  slug               String
+  areaName           String?  @map("area_name")
+  h1MainKeyword      String   @map("h1_main_keyword")
+  h2SecondaryKeyword String?  @map("h2_secondary_keyword")
+  tertiaryKeywords   String[] @default([]) @map("tertiary_keywords")
+  focusKeywords      String?  @map("focus_keywords")
+  metaTitle          String?  @map("meta_title")
+  metaDescription    String?  @map("meta_description")
+  introContent       String?  @map("intro_content")
+  bodyContent        String?  @map("body_content")
+  pincode            String?
+  landmark           String?
+  distanceFromClinic String?  @map("distance_from_clinic")
+  displayOrder       Int      @default(0) @map("display_order")
+  isActive           Boolean  @default(true) @map("is_active")
+  createdAt          DateTime @default(now()) @map("created_at")
+  updatedAt          DateTime @updatedAt @map("updated_at")
+  city               SeoCity  @relation(fields: [cityId], references: [id], onDelete: Cascade)
+
+  @@unique([cityId, slug])
+  @@map("seo_area_pages")
+}
+
+model SeoSetting {
+  id              String   @id @default(uuid()) @db.Uuid
+  pagePath        String   @unique @map("page_path")
+  metaTitle       String?  @map("meta_title")
+  metaDescription String?  @map("meta_description")
+  focusKeywords   String?  @map("focus_keywords")
+  canonicalUrl    String?  @map("canonical_url")
+  robotsMeta      String?  @map("robots_meta")
+  ogTitle         String?  @map("og_title")
+  ogDescription   String?  @map("og_description")
+  ogImage         String?  @map("og_image")
+  jsonldSchema    String?  @map("jsonld_schema")
+  internalLinks   String?  @map("internal_links")
+  externalLinks   String?  @map("external_links")
+  createdAt       DateTime @default(now()) @map("created_at")
+  updatedAt       DateTime @updatedAt @map("updated_at")
+
+  @@map("seo_settings")
+}
+
+model SiteSetting {
+  id        String   @id @default(uuid()) @db.Uuid
+  key       String   @unique
+  value     String   @default("")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  @@map("site_settings")
+}
+
+model Testimonial {
+  id           String   @id @default(uuid()) @db.Uuid
+  name         String
+  text         String
+  rating       Int      @default(5)
+  imageUrl     String?  @map("image_url")
+  displayOrder Int      @default(0) @map("display_order")
+  isActive     Boolean  @default(true) @map("is_active")
+  createdAt    DateTime @default(now()) @map("created_at")
+
+  @@map("testimonials")
+}
+
+model Treatment {
+  id           String   @id @default(uuid()) @db.Uuid
+  slug         String   @unique
+  title        String
+  hindi        String   @default("")
+  shortDesc    String   @default("") @map("short_desc")
+  fullDesc     String   @default("") @map("full_desc")
+  imageUrl     String?  @map("image_url")
+  symptoms     String[] @default([])
+  whenToSee    String?  @map("when_to_see")
+  displayOrder Int      @default(0) @map("display_order")
+  isActive     Boolean  @default(true) @map("is_active")
+  createdAt    DateTime @default(now()) @map("created_at")
+  updatedAt    DateTime @updatedAt @map("updated_at")
+
+  @@map("treatments")
+}

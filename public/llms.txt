@@ -1,0 +1,24 @@
+# Dr. Bharti Bansal Neuro Clinic
+
+> Leading neurology clinic in Agra led by Dr. Bharti Bansal, offering 15+ years of expert care for migraine, epilepsy, stroke, and nerve disorders.
+
+## Pages
+
+- [Home](/): Overview of the clinic, doctor, treatments, and patient reviews.
+- [About Dr. Bharti Bansal](/about): Background, qualifications, and experience of the neurologist.
+- [Treatments](/treatments): Full list of neurological conditions treated.
+- [Headache & Migraine](/treatments/headache-migraine): Diagnosis and treatment for chronic headaches and migraines.
+- [Stroke](/treatments/stroke): Stroke prevention, acute care, and rehabilitation.
+- [Epilepsy](/treatments/epilepsy): Comprehensive epilepsy and seizure management.
+- [Parkinson's & Tremor](/treatments/parkinsons-tremor): Movement disorder care.
+- [Before & After Videos](/before-after): Real patient recovery stories and testimonials.
+- [Gallery](/gallery): Clinic photos and patient moments.
+- [Blogs](/blogs): Articles on neurological health and patient guidance.
+- [Reviews](/reviews): Patient testimonials and ratings.
+- [Contact](/contact): Clinic address, phone, WhatsApp, and appointment booking.
+
+## Optional
+
+- [All Nerve Diseases](/treatments/nerve-diseases)
+- [Brain Tumors](/treatments/brain-tumors)
+- [Alzheimer's & Memory Loss](/treatments/alzheimers-memory-loss)

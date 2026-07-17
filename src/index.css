@@ -1,0 +1,235 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 210 20% 14%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 210 20% 14%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 210 20% 14%;
+
+    --primary: 187 100% 25%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 187 25% 95%;
+    --secondary-foreground: 187 100% 25%;
+
+    --muted: 210 15% 96%;
+    --muted-foreground: 210 10% 45%;
+
+    --accent: 187 60% 93%;
+    --accent-foreground: 187 100% 25%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 210 15% 90%;
+    --input: 210 15% 90%;
+    --ring: 187 100% 25%;
+
+    --radius: 0.75rem;
+
+    /* Custom tokens */
+    --hero-gradient: linear-gradient(135deg, hsl(187 100% 96%) 0%, hsl(187 50% 90%) 50%, hsl(210 30% 94%) 100%);
+    --primary-glow: 187 100% 48%;
+    --primary-dark: 187 100% 20%;
+    --section-alt: 210 15% 97%;
+    --text-hero: 210 25% 15%;
+    --shadow-primary: 0 6px 24px -6px hsl(187 100% 25% / 0.3);
+    --shadow-card: 0 2px 16px -4px hsl(210 15% 50% / 0.1);
+    --shadow-elevated: 0 12px 40px -10px hsl(210 15% 50% / 0.15);
+    --gold: 38 90% 55%;
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    --background: 210 20% 6%;
+    --foreground: 0 0% 95%;
+    --card: 210 20% 8%;
+    --card-foreground: 0 0% 95%;
+    --popover: 210 20% 8%;
+    --popover-foreground: 0 0% 95%;
+    --primary: 187 100% 25%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 210 15% 15%;
+    --secondary-foreground: 187 60% 80%;
+    --muted: 210 15% 15%;
+    --muted-foreground: 210 10% 60%;
+    --accent: 210 15% 15%;
+    --accent-foreground: 187 60% 80%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 95%;
+    --border: 210 15% 18%;
+    --input: 210 15% 18%;
+    --ring: 187 100% 25%;
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-body antialiased;
+    font-size: 16px;
+    line-height: 1.6;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-heading font-bold;
+    line-height: 1.25;
+  }
+
+  h1 { @apply text-3xl sm:text-4xl md:text-[40px]; }
+  h2 { @apply text-2xl sm:text-3xl md:text-[32px]; }
+  h3 { @apply text-xl sm:text-2xl; }
+
+  p {
+    @apply text-base leading-relaxed;
+  }
+}
+
+@layer utilities {
+  .hero-gradient {
+    background: var(--hero-gradient);
+  }
+  .text-gradient {
+    @apply bg-clip-text text-transparent;
+    background-image: linear-gradient(135deg, hsl(var(--primary)) 0%, hsl(var(--primary-dark)) 100%);
+  }
+  .text-gradient-animated {
+    @apply bg-clip-text text-transparent;
+    background-image: linear-gradient(90deg, hsl(28 95% 55%), hsl(200 90% 50%), hsl(265 70% 55%), hsl(28 95% 55%));
+    background-size: 300% 100%;
+    animation: gradient-shift 6s ease-in-out infinite;
+  }
+  .ribbon-gradient {
+    background: linear-gradient(90deg, hsl(28 95% 50%), hsl(28 90% 55%), hsl(200 95% 45%), hsl(205 90% 50%), hsl(28 95% 50%));
+    background-size: 300% 100%;
+    animation: gradient-shift 10s linear infinite;
+  }
+  .font-display {
+    font-family: var(--font-fraunces), var(--font-poppins), serif;
+    font-optical-sizing: auto;
+    letter-spacing: -0.02em;
+  }
+  .shadow-primary {
+    box-shadow: var(--shadow-primary);
+  }
+  .shadow-card {
+    box-shadow: var(--shadow-card);
+  }
+  .section-alt {
+    background-color: hsl(var(--section-alt));
+  }
+  .animate-float {
+    animation: float 6s ease-in-out infinite;
+  }
+  .animate-pulse-slow {
+    animation: pulse-slow 3s ease-in-out infinite;
+  }
+  .glass-card {
+    @apply bg-card/80 backdrop-blur-md border border-border/50;
+  }
+  .hover-lift {
+    @apply hover:-translate-y-1 hover:shadow-lg transition-all duration-300;
+  }
+  .section-padding {
+    @apply py-16 sm:py-20 md:py-24;
+  }
+  .before-after-texture {
+    background-color: hsl(var(--secondary));
+    background-image:
+      radial-gradient(circle at 1px 1px, hsl(var(--primary) / 0.18) 1px, transparent 0),
+      linear-gradient(135deg, hsl(var(--background) / 0.84), hsl(var(--accent) / 0.62));
+    background-size: 22px 22px, 100% 100%;
+  }
+  .before-after-scanline {
+    background: linear-gradient(90deg, transparent, hsl(var(--primary) / 0.12), transparent);
+    transform: skewY(-3deg);
+  }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes pulse-slow {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.7; }
+}
+
+@keyframes gradient-shift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* ============================================
+   Themed Scrollbar (uses design tokens)
+   ============================================ */
+@layer base {
+  /* Firefox */
+  html {
+    scrollbar-width: thin;
+    scrollbar-color: hsl(var(--primary) / 0.5) hsl(var(--muted));
+  }
+
+  /* WebKit / Chromium / Safari / Edge */
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: hsl(var(--muted));
+  }
+  ::-webkit-scrollbar-thumb {
+    background: linear-gradient(
+      180deg,
+      hsl(var(--primary) / 0.65),
+      hsl(var(--primary) / 0.9)
+    );
+    border-radius: 9999px;
+    border: 2px solid hsl(var(--muted));
+    background-clip: padding-box;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(
+      180deg,
+      hsl(var(--primary)),
+      hsl(var(--primary-dark, var(--primary)))
+    );
+    background-clip: padding-box;
+    border: 2px solid hsl(var(--muted));
+  }
+  ::-webkit-scrollbar-corner {
+    background: hsl(var(--muted));
+  }
+
+  /* Utility to hide the scrollbar where needed (e.g. horizontal chip rows) */
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+}
